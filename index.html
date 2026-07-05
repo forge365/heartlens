@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeartLens — Discover the Story Behind Your Connection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#FFE3EE;
+    --lilac:#EBDCFF;
+    --rose:#FF6FA0;
+    --violet:#8B5CF6;
+    --plum:#3B1F4A;
+    --plum-soft:#6B5478;
+    --glass:rgba(255,255,255,0.52);
+    --glass-strong:rgba(255,255,255,0.72);
+    --glass-border:rgba(255,255,255,0.8);
+    --gold:#FFC978;
+    --shadow:0 20px 60px -20px rgba(139,92,246,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Quicksand',sans-serif;
+    color:var(--plum);
+    background:
+      radial-gradient(circle at 15% 10%, #FFD9EC 0%, transparent 45%),
+      radial-gradient(circle at 85% 15%, #E3CFFF 0%, transparent 50%),
+      radial-gradient(circle at 50% 90%, #FFE7D6 0%, transparent 55%),
+      linear-gradient(160deg, var(--blush) 0%, var(--lilac) 55%, #F3E4FF 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0 0 0.4em 0;
+    color:var(--plum);
+  }
+  p{line-height:1.6;}
+  button{font-family:inherit;}
+  ::selection{background:var(--rose); color:white;}
+  :focus-visible{outline:3px solid var(--violet); outline-offset:3px; border-radius:8px;}
+
+  /* Floating hearts background */
+  #heart-field{
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+  .floating-heart{
+    position:absolute; bottom:-10%; font-size:1.4rem; opacity:0.35;
+    animation:floatUp linear infinite;
+    filter:drop-shadow(0 4px 8px rgba(139,92,246,0.15));
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0;}
+    10%{opacity:0.45;}
+    90%{opacity:0.3;}
+    100%{ transform:translateY(-115vh) translateX(var(--drift,20px)) rotate(20deg); opacity:0;}
+  }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:72px 0 48px; text-align:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--glass-strong); border:1px solid var(--glass-border);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    padding:8px 18px; border-radius:999px; font-size:0.85rem; font-weight:600;
+    color:var(--plum-soft); box-shadow:var(--shadow); margin-bottom:28px;
+  }
+  h1.headline{
+    font-size:clamp(2.2rem, 5.5vw, 3.6rem);
+    line-height:1.1; letter-spacing:-0.01em;
+    background:linear-gradient(100deg, var(--plum) 20%, var(--violet) 55%, var(--rose) 85%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub{
+    max-width:620px; margin:20px auto 36px; font-size:1.08rem; color:var(--plum-soft);
+  }
+  .cta-primary{
+    background:linear-gradient(120deg, var(--rose), var(--violet));
+    color:white; border:none; padding:18px 42px; border-radius:999px;
+    font-size:1.1rem; font-weight:700; cursor:pointer;
+    box-shadow:0 15px 35px -10px rgba(255,111,160,0.55);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .cta-primary:hover{transform:translateY(-3px) scale(1.02); box-shadow:0 20px 45px -10px rgba(139,92,246,0.6);}
+  .cta-primary:active{transform:translateY(0) scale(0.99);}
+
+  .trust-row{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:14px 28px;
+    margin-top:40px; font-size:0.88rem; color:var(--plum-soft); font-weight:600;
+  }
+  .trust-row span{display:flex; align-items:center; gap:6px;}
+
+  /* prompts */
+  .prompts{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px;
+    margin:56px 0 8px;
+  }
+  @media(max-width:640px){.prompts{grid-template-columns:1fr;}}
+  .prompt-card{
+    background:var(--glass); border:1px solid var(--glass-border);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-radius:20px; padding:20px 22px; font-family:'Fraunces',serif;
+    font-size:1.05rem; font-style:italic; color:var(--plum);
+    box-shadow:var(--shadow);
+  }
+
+  section.intro-text{text-align:center; max-width:640px; margin:40px auto 0;}
+  section.intro-text p{color:var(--plum-soft);}
+
+  /* what you'll discover */
+  .discover{margin:64px 0;}
+  .discover h2{text-align:center; font-size:1.9rem;}
+  .discover-sub{text-align:center; color:var(--plum-soft); margin-bottom:36px;}
+  .discover-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;
+  }
+  @media(max-width:900px){.discover-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.discover-grid{grid-template-columns:1fr;}}
+  .discover-item{
+    background:var(--glass); border:1px solid var(--glass-border);
+    border-radius:18px; padding:18px; text-align:center; font-weight:600;
+    backdrop-filter:blur(10px); box-shadow:0 10px 30px -15px rgba(139,92,246,0.3);
+    transition:transform .2s ease;
+  }
+  .discover-item:hover{transform:translateY(-4px);}
+  .discover-item .emo{font-size:1.6rem; display:block; margin-bottom:6px;}
+
+  /* ---------- FORM CARD ---------- */
+  .quiz-shell{margin:72px 0 100px;}
+  .quiz-card{
+    background:var(--glass-strong); border:1px solid var(--glass-border);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border-radius:28px; padding:44px; box-shadow:var(--shadow);
+    max-width:720px; margin:0 auto; position:relative;
+  }
+  @media(max-width:640px){.quiz-card{padding:28px 20px; border-radius:22px;}}
+
+  .progress-track{
+    height:8px; background:rgba(139,92,246,0.15); border-radius:999px; overflow:hidden; margin-bottom:8px;
+  }
+  .progress-fill{
+    height:100%; width:12.5%; border-radius:999px;
+    background:linear-gradient(90deg, var(--rose), var(--violet));
+    transition:width .45s ease;
+  }
+  .step-label{font-size:0.82rem; color:var(--plum-soft); font-weight:700; letter-spacing:0.02em; margin-bottom:28px; text-align:right;}
+
+  .step{display:none; animation:fadeIn .4s ease;}
+  .step.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+  .step h3{font-size:1.4rem; margin-bottom:6px;}
+  .step .step-hint{color:var(--plum-soft); margin-bottom:22px; font-size:0.95rem;}
+
+  .field{margin-bottom:22px;}
+  .field label.field-label{display:block; font-weight:700; margin-bottom:10px; font-size:0.95rem;}
+  input[type="text"]{
+    width:100%; padding:14px 16px; border-radius:14px; border:2px solid rgba(139,92,246,0.18);
+    background:rgba(255,255,255,0.7); font-size:1rem; font-family:inherit; color:var(--plum);
+    transition:border-color .2s ease;
+  }
+  input[type="text"]:focus{border-color:var(--violet); outline:none;}
+
+  .chip-group{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip-group input{position:absolute; opacity:0; pointer-events:none;}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:10px 18px; border-radius:999px; border:2px solid rgba(139,92,246,0.2);
+    background:rgba(255,255,255,0.6); cursor:pointer; font-weight:600; font-size:0.92rem;
+    transition:all .18s ease; user-select:none;
+  }
+  .chip:hover{border-color:var(--rose);}
+  input:checked + .chip{
+    background:linear-gradient(120deg, var(--rose), var(--violet)); color:white; border-color:transparent;
+    box-shadow:0 8px 20px -8px rgba(139,92,246,0.6);
+  }
+
+  .step-nav{display:flex; justify-content:space-between; align-items:center; margin-top:32px; gap:12px;}
+  .btn-ghost, .btn-solid{
+    padding:13px 28px; border-radius:999px; font-weight:700; cursor:pointer; border:none; font-size:0.98rem;
+  }
+  .btn-ghost{background:transparent; color:var(--plum-soft); border:2px solid rgba(139,92,246,0.2);}
+  .btn-ghost:hover{border-color:var(--violet); color:var(--violet);}
+  .btn-solid{background:linear-gradient(120deg, var(--rose), var(--violet)); color:white; box-shadow:0 12px 28px -10px rgba(139,92,246,0.55);}
+  .btn-solid:hover{transform:translateY(-2px);}
+  .btn-solid:disabled{opacity:0.5; cursor:not-allowed; transform:none;}
+
+  .required-note{color:var(--rose); font-size:0.8rem; font-weight:700; margin-top:-14px; margin-bottom:16px; display:none;}
+  .required-note.show{display:block;}
+
+  /* ---------- LOADING ---------- */
+  #loading-overlay{
+    position:fixed; inset:0; z-index:50; display:none;
+    align-items:center; justify-content:center; flex-direction:column;
+    background:linear-gradient(160deg, rgba(255,227,238,0.97), rgba(235,220,255,0.97));
+    backdrop-filter:blur(6px);
+  }
+  #loading-overlay.active{display:flex;}
+  .loader-heart{
+    font-size:4rem; animation:pulse 1s ease-in-out infinite;
+    filter:drop-shadow(0 10px 25px rgba(255,111,160,0.5));
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.18);}}
+  #loading-text{margin-top:24px; font-family:'Fraunces',serif; font-size:1.2rem; font-style:italic; color:var(--plum); min-height:1.6em; text-align:center; padding:0 20px;}
+  .loading-bar-track{width:240px; height:6px; background:rgba(139,92,246,0.15); border-radius:999px; margin-top:22px; overflow:hidden;}
+  .loading-bar-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--rose),var(--violet)); border-radius:999px; transition:width .5s linear;}
+
+  /* ---------- RESULTS ---------- */
+  #results{display:none;}
+  #results.active{display:block;}
+  .results-hero{text-align:center; margin:80px 0 40px;}
+  .gauge-wrap{position:relative; width:230px; height:230px; margin:0 auto 20px;}
+  .gauge-wrap svg{transform:rotate(-90deg); width:100%; height:100%;}
+  .gauge-bg{fill:none; stroke:rgba(139,92,246,0.15); stroke-width:14;}
+  .gauge-fill{fill:none; stroke-width:14; stroke-linecap:round; stroke:url(#gaugeGrad); transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1);}
+  .gauge-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .gauge-pct{font-family:'Fraunces',serif; font-size:2.6rem; font-weight:600; color:var(--plum);}
+  .gauge-heart{font-size:1.3rem;}
+  .status-badge{
+    display:inline-block; margin-top:6px; font-family:'Fraunces',serif; font-style:italic;
+    font-size:1.5rem; color:var(--violet);
+  }
+  .feel-text{max-width:560px; margin:18px auto 0; color:var(--plum-soft); font-size:1.05rem;}
+
+  .meter-row{display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:560px; margin:36px auto;}
+  @media(max-width:560px){.meter-row{grid-template-columns:1fr;}}
+  .meter-card{background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:18px 20px; backdrop-filter:blur(10px);}
+  .meter-card .label{font-weight:700; font-size:0.88rem; color:var(--plum-soft); margin-bottom:6px;}
+  .meter-card .value{font-family:'Fraunces',serif; font-size:1.6rem; margin-bottom:8px;}
+  .bar-track{height:10px; border-radius:999px; background:rgba(139,92,246,0.15); overflow:hidden;}
+  .bar-fill{height:100%; width:0%; border-radius:999px; transition:width 1.2s cubic-bezier(.22,1,.36,1);}
+
+  .section-card{
+    background:var(--glass); border:1px solid var(--glass-border); border-radius:24px;
+    padding:32px; margin:24px 0; backdrop-filter:blur(14px); box-shadow:var(--shadow);
+  }
+  .section-card h3{font-size:1.3rem; display:flex; align-items:center; gap:10px;}
+
+  .chem-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-top:18px;}
+  @media(max-width:560px){.chem-grid{grid-template-columns:1fr;}}
+  .chem-item .chem-top{display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px; font-size:0.92rem;}
+
+  ul.tag-list{list-style:none; padding:0; margin:16px 0 0; display:flex; flex-direction:column; gap:10px;}
+  ul.tag-list li{
+    background:rgba(255,255,255,0.55); border-radius:14px; padding:12px 16px; font-size:0.96rem;
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+
+  .idea-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px;}
+  @media(max-width:640px){.idea-grid{grid-template-columns:1fr 1fr;}}
+  .idea-chip{background:rgba(255,255,255,0.6); border-radius:14px; padding:14px; text-align:center; font-weight:600; font-size:0.92rem;}
+
+  .quote-block{
+    text-align:center; font-family:'Fraunces',serif; font-style:italic; font-size:1.3rem;
+    color:var(--plum); max-width:600px; margin:0 auto; padding:8px 0;
+  }
+  .secret-block{
+    background:linear-gradient(120deg, rgba(255,111,160,0.14), rgba(139,92,246,0.14));
+    border:1px solid var(--glass-border);
+  }
+  .badge-block{text-align:center;}
+  .badge-pill{
+    display:inline-flex; align-items:center; gap:10px; background:linear-gradient(120deg,var(--rose),var(--gold));
+    color:white; padding:14px 30px; border-radius:999px; font-family:'Fraunces',serif; font-size:1.3rem; font-weight:600;
+    box-shadow:0 15px 35px -10px rgba(255,111,160,0.5);
+  }
+
+  .final-message{text-align:center; max-width:600px; margin:50px auto 30px; color:var(--plum-soft);}
+  .final-ctas{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:20px 0 90px;}
+
+  footer{text-align:center; padding:30px 0 50px; color:var(--plum-soft); font-size:0.85rem;}
+
+  /* confetti */
+  .confetti-piece{
+    position:fixed; top:-10px; z-index:60; border-radius:2px; pointer-events:none;
+    animation:confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    to{ transform:translateY(105vh) rotate(540deg); opacity:0.9;}
+  }
+
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+</style>
+</head>
+<body>
+
+<div id="heart-field" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="eyebrow">❤️ HeartLens</span>
+    <h1 class="headline">Does Their Heart Beat for You?</h1>
+    <p class="sub">Ever wondered if your feelings are mutual? Answer a few playful questions to get a personalized love analysis — your compatibility score, romantic chemistry, hidden green flags, and thoughtful suggestions to help your story blossom.</p>
+    <button class="cta-primary" id="start-btn">Start Love Analysis</button>
+
+    <div class="trust-row">
+      <span>❤️ 500,000+ Love Reports Generated</span>
+      <span>⭐ Loved by Couples, Crushes &amp; Curious Hearts</span>
+      <span>⚡ Results in Under 60 Seconds</span>
+      <span>🔒 No Sign Up Required</span>
+    </div>
+
+    <section class="intro-text">
+      <h2 style="font-size:1.4rem;">Every love story begins with a question…</h2>
+      <p>Do they secretly like me? Could we be soulmates? Are we meant for each other? Is this the beginning of something beautiful? Take a fun relationship analysis and discover playful insights about your connection.</p>
+    </section>
+
+    <div class="prompts">
+      <div class="prompt-card">"Do they secretly like me?"</div>
+      <div class="prompt-card">"Could we be soulmates?"</div>
+      <div class="prompt-card">"Are we meant for each other?"</div>
+      <div class="prompt-card">"Is this the beginning of something beautiful?"</div>
+    </div>
+  </header>
+
+  <!-- DISCOVER -->
+  <section class="discover">
+    <h2>What You'll Discover</h2>
+    <p class="discover-sub">A full picture of your connection, delivered with a little sparkle.</p>
+    <div class="discover-grid">
+      <div class="discover-item"><span class="emo">❤️</span>Love Compatibility Score</div>
+      <div class="discover-item"><span class="emo">💕</span>Emotional Connection</div>
+      <div class="discover-item"><span class="emo">💬</span>Communication Chemistry</div>
+      <div class="discover-item"><span class="emo">🔥</span>Romantic Spark Level</div>
+      <div class="discover-item"><span class="emo">🤝</span>Trust &amp; Loyalty Rating</div>
+      <div class="discover-item"><span class="emo">💚</span>Green Flags</div>
+      <div class="discover-item"><span class="emo">🚩</span>Potential Challenges</div>
+      <div class="discover-item"><span class="emo">💌</span>Personalized Suggestions</div>
+      <div class="discover-item"><span class="emo">🌹</span>Romantic Date Ideas</div>
+      <div class="discover-item"><span class="emo">✨</span>Cute Ways to Impress Them</div>
+      <div class="discover-item"><span class="emo">🔮</span>Fun Future Predictions</div>
+      <div class="discover-item"><span class="emo">🏆</span>Couple Personality Badge</div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz-shell" id="quiz">
+    <form class="quiz-card" id="love-form" novalidate>
+
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="step-label" id="step-label">Step 1 of 8</div>
+
+      <!-- STEP 1 -->
+      <div class="step active" data-step="1">
+        <h3>👤 About You</h3>
+        <p class="step-hint">Let's start with you.</p>
+        <div class="field">
+          <label class="field-label" for="your-name">Your Name</label>
+          <input type="text" id="your-name" name="your_name" required placeholder="e.g. Alex">
+          <div class="required-note" id="note-1">Please tell us your name to continue.</div>
+        </div>
+        <div class="field">
+          <label class="field-label">Your Gender</label>
+          <div class="chip-group" data-name="your_gender">
+            <label><input type="radio" name="your_gender" value="Male"><span class="chip">Male</span></label>
+            <label><input type="radio" name="your_gender" value="Female"><span class="chip">Female</span></label>
+            <label><input type="radio" name="your_gender" value="Other"><span class="chip">Other</span></label>
+            <label><input type="radio" name="your_gender" value="Prefer Not to Say" checked><span class="chip">Prefer Not to Say</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" data-step="2">
+        <h3>❤️ About Them</h3>
+        <p class="step-hint">Now tell us about your special someone.</p>
+        <div class="field">
+          <label class="field-label" for="their-name">Their Name</label>
+          <input type="text" id="their-name" name="their_name" required placeholder="e.g. Jordan">
+          <div class="required-note" id="note-2">Please tell us their name to continue.</div>
+        </div>
+        <div class="field">
+          <label class="field-label">Their Gender</label>
+          <div class="chip-group" data-name="their_gender">
+            <label><input type="radio" name="their_gender" value="Male"><span class="chip">Male</span></label>
+            <label><input type="radio" name="their_gender" value="Female"><span class="chip">Female</span></label>
+            <label><input type="radio" name="their_gender" value="Prefer Not to Say" checked><span class="chip">Prefer Not to Say</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Relationship Type</label>
+          <div class="chip-group" data-name="relationship_type">
+            <label><input type="radio" name="relationship_type" value="Crush 💖" checked><span class="chip">Crush 💖</span></label>
+            <label><input type="radio" name="relationship_type" value="Boyfriend ❤️"><span class="chip">Boyfriend ❤️</span></label>
+            <label><input type="radio" name="relationship_type" value="Girlfriend ❤️"><span class="chip">Girlfriend ❤️</span></label>
+            <label><input type="radio" name="relationship_type" value="Husband 💍"><span class="chip">Husband 💍</span></label>
+            <label><input type="radio" name="relationship_type" value="Wife 💍"><span class="chip">Wife 💍</span></label>
+            <label><input type="radio" name="relationship_type" value="Dating 💕"><span class="chip">Dating 💕</span></label>
+            <label><input type="radio" name="relationship_type" value="Best Friend 🤝"><span class="chip">Best Friend 🤝</span></label>
+            <label><input type="radio" name="relationship_type" value="Situationship 😅"><span class="chip">Situationship 😅</span></label>
+            <label><input type="radio" name="relationship_type" value="Ex 💔"><span class="chip">Ex 💔</span></label>
+            <label><input type="radio" name="relationship_type" value="Secret Crush 👀"><span class="chip">Secret Crush 👀</span></label>
+            <label><input type="radio" name="relationship_type" value="Online Friend 🌐"><span class="chip">Online Friend 🌐</span></label>
+            <label><input type="radio" name="relationship_type" value="Celebrity 😍"><span class="chip">Celebrity 😍</span></label>
+            <label><input type="radio" name="relationship_type" value="Fictional Character 🎭"><span class="chip">Fictional Character 🎭</span></label>
+            <label><input type="radio" name="relationship_type" value="Other"><span class="chip">Other</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" data-step="3">
+        <h3>⏳ Your History</h3>
+        <p class="step-hint">How long have you known each other, and who keeps things going?</p>
+        <div class="field">
+          <label class="field-label">How Long Have You Known Each Other?</label>
+          <div class="chip-group" data-name="known_duration">
+            <label><input type="radio" name="known_duration" value="Just Met" checked><span class="chip">Just Met</span></label>
+            <label><input type="radio" name="known_duration" value="Few Weeks"><span class="chip">Few Weeks</span></label>
+            <label><input type="radio" name="known_duration" value="Few Months"><span class="chip">Few Months</span></label>
+            <label><input type="radio" name="known_duration" value="1–2 Years"><span class="chip">1–2 Years</span></label>
+            <label><input type="radio" name="known_duration" value="3+ Years"><span class="chip">3+ Years</span></label>
+            <label><input type="radio" name="known_duration" value="Forever ❤️"><span class="chip">Forever ❤️</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Who Usually Starts the Conversation?</label>
+          <div class="chip-group" data-name="conversation_starter">
+            <label><input type="radio" name="conversation_starter" value="Me" checked><span class="chip">Me</span></label>
+            <label><input type="radio" name="conversation_starter" value="Them"><span class="chip">Them</span></label>
+            <label><input type="radio" name="conversation_starter" value="Both Equally"><span class="chip">Both Equally</span></label>
+            <label><input type="radio" name="conversation_starter" value="Nobody"><span class="chip">Nobody</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" data-step="4">
+        <h3>💬 How You Talk</h3>
+        <p class="step-hint">Communication habits reveal a lot about chemistry.</p>
+        <div class="field">
+          <label class="field-label">How Often Do You Talk?</label>
+          <div class="chip-group" data-name="talk_frequency">
+            <label><input type="radio" name="talk_frequency" value="Every Day" checked><span class="chip">Every Day</span></label>
+            <label><input type="radio" name="talk_frequency" value="Few Times a Week"><span class="chip">Few Times a Week</span></label>
+            <label><input type="radio" name="talk_frequency" value="Weekly"><span class="chip">Weekly</span></label>
+            <label><input type="radio" name="talk_frequency" value="Rarely"><span class="chip">Rarely</span></label>
+            <label><input type="radio" name="talk_frequency" value="We Don't Talk Yet"><span class="chip">We Don't Talk Yet</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">When They Reply…</label>
+          <div class="chip-group" data-name="reply_speed">
+            <label><input type="radio" name="reply_speed" value="Instantly ⚡" checked><span class="chip">Instantly ⚡</span></label>
+            <label><input type="radio" name="reply_speed" value="Within 30 Minutes"><span class="chip">Within 30 Minutes</span></label>
+            <label><input type="radio" name="reply_speed" value="Within a Few Hours"><span class="chip">Within a Few Hours</span></label>
+            <label><input type="radio" name="reply_speed" value="Same Day"><span class="chip">Same Day</span></label>
+            <label><input type="radio" name="reply_speed" value="Randomly 😅"><span class="chip">Randomly 😅</span></label>
+            <label><input type="radio" name="reply_speed" value="We Don't Chat"><span class="chip">We Don't Chat</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step" data-step="5">
+        <h3>🤝 Strengths &amp; Challenges</h3>
+        <p class="step-hint">Every connection has both. Be honest!</p>
+        <div class="field">
+          <label class="field-label">Biggest Strength Between You</label>
+          <div class="chip-group" data-name="biggest_strength">
+            <label><input type="radio" name="biggest_strength" value="Communication" checked><span class="chip">Communication</span></label>
+            <label><input type="radio" name="biggest_strength" value="Trust"><span class="chip">Trust</span></label>
+            <label><input type="radio" name="biggest_strength" value="Loyalty"><span class="chip">Loyalty</span></label>
+            <label><input type="radio" name="biggest_strength" value="Romance"><span class="chip">Romance</span></label>
+            <label><input type="radio" name="biggest_strength" value="Humor"><span class="chip">Humor</span></label>
+            <label><input type="radio" name="biggest_strength" value="Kindness"><span class="chip">Kindness</span></label>
+            <label><input type="radio" name="biggest_strength" value="Adventure"><span class="chip">Adventure</span></label>
+            <label><input type="radio" name="biggest_strength" value="Support"><span class="chip">Support</span></label>
+            <label><input type="radio" name="biggest_strength" value="Not Sure"><span class="chip">Not Sure</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Biggest Challenge</label>
+          <div class="chip-group" data-name="biggest_challenge">
+            <label><input type="radio" name="biggest_challenge" value="Distance" checked><span class="chip">Distance</span></label>
+            <label><input type="radio" name="biggest_challenge" value="Communication"><span class="chip">Communication</span></label>
+            <label><input type="radio" name="biggest_challenge" value="Trust"><span class="chip">Trust</span></label>
+            <label><input type="radio" name="biggest_challenge" value="Busy Schedule"><span class="chip">Busy Schedule</span></label>
+            <label><input type="radio" name="biggest_challenge" value="Family"><span class="chip">Family</span></label>
+            <label><input type="radio" name="biggest_challenge" value="Shyness"><span class="chip">Shyness</span></label>
+            <label><input type="radio" name="biggest_challenge" value="Time Difference"><span class="chip">Time Difference</span></label>
+            <label><input type="radio" name="biggest_challenge" value="Nothing"><span class="chip">Nothing</span></label>
+            <label><input type="radio" name="biggest_challenge" value="Not Sure"><span class="chip">Not Sure</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step" data-step="6">
+        <h3>✨ Personalities</h3>
+        <p class="step-hint">Pick as many as fit — for both of you.</p>
+        <div class="field">
+          <label class="field-label">Their Personality</label>
+          <div class="chip-group" data-name="their_personality">
+            <label><input type="checkbox" name="their_personality" value="Romantic ❤️"><span class="chip">Romantic ❤️</span></label>
+            <label><input type="checkbox" name="their_personality" value="Funny 😂"><span class="chip">Funny 😂</span></label>
+            <label><input type="checkbox" name="their_personality" value="Caring 🤗"><span class="chip">Caring 🤗</span></label>
+            <label><input type="checkbox" name="their_personality" value="Introvert 🤫"><span class="chip">Introvert 🤫</span></label>
+            <label><input type="checkbox" name="their_personality" value="Extrovert 🎉"><span class="chip">Extrovert 🎉</span></label>
+            <label><input type="checkbox" name="their_personality" value="Protective 🛡️"><span class="chip">Protective 🛡️</span></label>
+            <label><input type="checkbox" name="their_personality" value="Flirty 😉"><span class="chip">Flirty 😉</span></label>
+            <label><input type="checkbox" name="their_personality" value="Mysterious 🌙"><span class="chip">Mysterious 🌙</span></label>
+            <label><input type="checkbox" name="their_personality" value="Confident 💪"><span class="chip">Confident 💪</span></label>
+            <label><input type="checkbox" name="their_personality" value="Chill 😎"><span class="chip">Chill 😎</span></label>
+            <label><input type="checkbox" name="their_personality" value="Not Sure"><span class="chip">Not Sure</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Your Personality</label>
+          <div class="chip-group" data-name="your_personality">
+            <label><input type="checkbox" name="your_personality" value="Romantic ❤️"><span class="chip">Romantic ❤️</span></label>
+            <label><input type="checkbox" name="your_personality" value="Funny 😂"><span class="chip">Funny 😂</span></label>
+            <label><input type="checkbox" name="your_personality" value="Loyal 🤝"><span class="chip">Loyal 🤝</span></label>
+            <label><input type="checkbox" name="your_personality" value="Emotional 🥹"><span class="chip">Emotional 🥹</span></label>
+            <label><input type="checkbox" name="your_personality" value="Caring 🤗"><span class="chip">Caring 🤗</span></label>
+            <label><input type="checkbox" name="your_personality" value="Introvert 🤫"><span class="chip">Introvert 🤫</span></label>
+            <label><input type="checkbox" name="your_personality" value="Extrovert 🎉"><span class="chip">Extrovert 🎉</span></label>
+            <label><input type="checkbox" name="your_personality" value="Calm 😌"><span class="chip">Calm 😌</span></label>
+            <label><input type="checkbox" name="your_personality" value="Adventurous 🌍"><span class="chip">Adventurous 🌍</span></label>
+            <label><input type="checkbox" name="your_personality" value="Confident 💪"><span class="chip">Confident 💪</span></label>
+            <label><input type="checkbox" name="your_personality" value="Not Sure"><span class="chip">Not Sure</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step" data-step="7">
+        <h3>💌 The Little Things</h3>
+        <p class="step-hint">Small details, big signals.</p>
+        <div class="field">
+          <label class="field-label">Who Says "I Love You" More?</label>
+          <div class="chip-group" data-name="i_love_you_more">
+            <label><input type="radio" name="i_love_you_more" value="Me" checked><span class="chip">Me</span></label>
+            <label><input type="radio" name="i_love_you_more" value="Them"><span class="chip">Them</span></label>
+            <label><input type="radio" name="i_love_you_more" value="Both"><span class="chip">Both</span></label>
+            <label><input type="radio" name="i_love_you_more" value="Nobody Yet"><span class="chip">Nobody Yet</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Favorite Date Idea</label>
+          <div class="chip-group" data-name="favorite_date">
+            <label><input type="radio" name="favorite_date" value="Coffee ☕" checked><span class="chip">Coffee ☕</span></label>
+            <label><input type="radio" name="favorite_date" value="Movie 🎬"><span class="chip">Movie 🎬</span></label>
+            <label><input type="radio" name="favorite_date" value="Dinner 🍽️"><span class="chip">Dinner 🍽️</span></label>
+            <label><input type="radio" name="favorite_date" value="Long Drive 🚗"><span class="chip">Long Drive 🚗</span></label>
+            <label><input type="radio" name="favorite_date" value="Beach 🏖️"><span class="chip">Beach 🏖️</span></label>
+            <label><input type="radio" name="favorite_date" value="Gaming 🎮"><span class="chip">Gaming 🎮</span></label>
+            <label><input type="radio" name="favorite_date" value="Shopping 🛍️"><span class="chip">Shopping 🛍️</span></label>
+            <label><input type="radio" name="favorite_date" value="Stay Home 🛋️"><span class="chip">Stay Home 🛋️</span></label>
+            <label><input type="radio" name="favorite_date" value="Never Been on a Date"><span class="chip">Never Been on a Date</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="step" data-step="8">
+        <h3>🌹 Final Touches</h3>
+        <p class="step-hint">Optional — but it makes your report even more personal.</p>
+        <div class="field">
+          <label class="field-label" for="one-word">Describe Your Relationship in One Word</label>
+          <input type="text" id="one-word" name="one_word" placeholder="e.g. Sweet, Chaotic, Magical...">
+        </div>
+        <div class="field">
+          <label class="field-label">Special Date</label>
+          <div class="chip-group" data-name="special_date">
+            <label><input type="radio" name="special_date" value="First Meeting" checked><span class="chip">First Meeting</span></label>
+            <label><input type="radio" name="special_date" value="Anniversary"><span class="chip">Anniversary</span></label>
+            <label><input type="radio" name="special_date" value="First Message"><span class="chip">First Message</span></label>
+            <label><input type="radio" name="special_date" value="First Date"><span class="chip">First Date</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button type="button" class="btn-ghost" id="back-btn" style="visibility:hidden;">Back</button>
+        <button type="button" class="btn-solid" id="next-btn">Next</button>
+        <button type="submit" class="btn-solid" id="submit-btn" style="display:none;">❤️ Analyze Our Love</button>
+      </div>
+      <p id="submission-notice" style="display:none; margin-top:16px; font-size:0.88rem; font-weight:600; text-align:center;"></p>
+
+      <!-- Hidden fields populated right before submit with the computed report,
+           so the full analysis (not just raw answers) reaches your Formspree inbox. -->
+      <input type="hidden" name="_subject" id="hidden-subject">
+      <input type="hidden" name="love_score" id="hidden-score">
+      <input type="hidden" name="relationship_status" id="hidden-status">
+      <input type="hidden" name="your_feelings_pct" id="hidden-your-feel">
+      <input type="hidden" name="their_feelings_pct" id="hidden-their-feel">
+      <input type="hidden" name="chemistry_romance" id="hidden-chem-romance">
+      <input type="hidden" name="chemistry_communication" id="hidden-chem-communication">
+      <input type="hidden" name="chemistry_trust" id="hidden-chem-trust">
+      <input type="hidden" name="chemistry_fun" id="hidden-chem-fun">
+      <input type="hidden" name="chemistry_attraction" id="hidden-chem-attraction">
+      <input type="hidden" name="chemistry_loyalty" id="hidden-chem-loyalty">
+      <input type="hidden" name="green_flags" id="hidden-green-flags">
+      <input type="hidden" name="potential_challenges" id="hidden-red-flags">
+      <input type="hidden" name="suggestions" id="hidden-suggestions">
+      <input type="hidden" name="romantic_ideas" id="hidden-ideas">
+      <input type="hidden" name="conversation_starters" id="hidden-starters">
+      <input type="hidden" name="future_prediction" id="hidden-prediction">
+      <input type="hidden" name="couple_badge" id="hidden-badge">
+      <input type="hidden" name="full_report_summary" id="hidden-full-summary">
+    </form>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="results-hero">
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF6FA0"/>
+              <stop offset="100%" stop-color="#8B5CF6"/>
+            </linearGradient>
+          </defs>
+          <circle class="gauge-bg" cx="100" cy="100" r="88"/>
+          <circle class="gauge-fill" id="gauge-fill" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="553"/>
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-pct"><span id="score-number">0</span>%</div>
+          <div class="gauge-heart">💕</div>
+        </div>
+      </div>
+      <div class="status-badge" id="status-badge">Growing Chemistry</div>
+      <p class="feel-text" id="feel-text"></p>
+    </div>
+
+    <div class="meter-row">
+      <div class="meter-card">
+        <div class="label">💖 Your Feelings</div>
+        <div class="value"><span id="your-feel-pct">0</span>%</div>
+        <div class="bar-track"><div class="bar-fill" id="your-feel-bar" style="background:linear-gradient(90deg,#FF6FA0,#FFC978);"></div></div>
+      </div>
+      <div class="meter-card">
+        <div class="label">💖 Their Feelings</div>
+        <div class="value"><span id="their-feel-pct">0</span>%</div>
+        <div class="bar-track"><div class="bar-fill" id="their-feel-bar" style="background:linear-gradient(90deg,#8B5CF6,#FF6FA0);"></div></div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h3>🔥 Chemistry Breakdown</h3>
+      <div class="chem-grid" id="chem-grid"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="section-card">
+        <h3>💚 Green Flags</h3>
+        <ul class="tag-list" id="green-flags"></ul>
+      </div>
+      <div class="section-card">
+        <h3>🚩 Potential Challenges</h3>
+        <ul class="tag-list" id="red-flags"></ul>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h3>💌 Personalized Suggestions</h3>
+      <ul class="tag-list" id="suggestions"></ul>
+    </div>
+
+    <div class="section-card">
+      <h3>🌹 Romantic Ideas</h3>
+      <div class="idea-grid" id="romantic-ideas"></div>
+    </div>
+
+    <div class="section-card">
+      <h3>💬 Conversation Starters</h3>
+      <ul class="tag-list" id="conversation-starters"></ul>
+    </div>
+
+    <div class="section-card">
+      <h3>🔮 Future Prediction</h3>
+      <p class="quote-block" id="future-prediction"></p>
+    </div>
+
+    <div class="section-card secret-block">
+      <h3>❤️ Secret Love Insight</h3>
+      <p class="quote-block" id="secret-insight"></p>
+    </div>
+
+    <div class="section-card badge-block">
+      <h3>🏆 Your Couple Badge</h3>
+      <div class="badge-pill" id="couple-badge">💖 Soulmates</div>
+    </div>
+
+    <p class="quote-block" id="romantic-quote" style="margin-top:40px;">"The best love stories aren't perfect—they're written one beautiful moment at a time."</p>
+
+    <div class="final-message">
+      <p>No matter where your relationship stands today, every meaningful connection begins with honesty, kindness, and genuine effort. Keep making memories, keep communicating, and let your story unfold one chapter at a time.</p>
+    </div>
+
+    <div class="final-ctas">
+      <button class="btn-solid" id="share-btn">❤️ Share Your Love Report</button>
+      <button class="btn-ghost" id="restart-btn">🔄 Analyze Another Couple</button>
+    </div>
+  </section>
+
+  <footer>
+    Made with 💕 by HeartLens — just for fun, not a substitute for an honest conversation.
+  </footer>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div id="loading-overlay">
+  <div class="loader-heart">❤️</div>
+  <div id="loading-text">Reading your connection...</div>
+  <div class="loading-bar-track"><div class="loading-bar-fill" id="loading-bar-fill"></div></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Floating hearts background ---------------- */
+  var heartField = document.getElementById('heart-field');
+  var heartEmojis = ['❤️','💕','💖','💗','💓','💘'];
+  function spawnHeart(){
+    var h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    var left = Math.random()*100;
+    var duration = 10 + Math.random()*10;
+    var size = 1 + Math.random()*1.6;
+    var drift = (Math.random()*100 - 50) + 'px';
+    h.style.left = left + 'vw';
+    h.style.fontSize = size + 'rem';
+    h.style.animationDuration = duration + 's';
+    h.style.setProperty('--drift', drift);
+    heartField.appendChild(h);
+    setTimeout(function(){ h.remove(); }, duration*1000 + 500);
+  }
+  for(var i=0;i<10;i++){ setTimeout(spawnHeart, i*900); }
+  setInterval(spawnHeart, 1400);
+
+  /* ---------------- Nav: start button scrolls to quiz ---------------- */
+  document.getElementById('start-btn').addEventListener('click', function(){
+    document.getElementById('quiz').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* ---------------- Multi-step form logic ---------------- */
+  var form = document.getElementById('love-form');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('.step'));
+  var totalSteps = steps.length;
+  var current = 1;
+  var progressFill = document.getElementById('progress-fill');
+  var stepLabel = document.getElementById('step-label');
+  var backBtn = document.getElementById('back-btn');
+  var nextBtn = document.getElementById('next-btn');
+  var submitBtn = document.getElementById('submit-btn');
+
+  function showStep(n){
+    steps.forEach(function(s){
+      s.classList.toggle('active', parseInt(s.dataset.step,10) === n);
+    });
+    progressFill.style.width = (n/totalSteps*100) + '%';
+    stepLabel.textContent = 'Step ' + n + ' of ' + totalSteps;
+    backBtn.style.visibility = n === 1 ? 'hidden' : 'visible';
+    nextBtn.style.display = n === totalSteps ? 'none' : 'inline-block';
+    submitBtn.style.display = n === totalSteps ? 'inline-block' : 'none';
+  }
+
+  function validateStep(n){
+    if(n === 1){
+      var v = document.getElementById('your-name').value.trim();
+      document.getElementById('note-1').classList.toggle('show', v.length === 0);
+      return v.length > 0;
+    }
+    if(n === 2){
+      var v2 = document.getElementById('their-name').value.trim();
+      document.getElementById('note-2').classList.toggle('show', v2.length === 0);
+      return v2.length > 0;
+    }
+    return true;
+  }
+
+  nextBtn.addEventListener('click', function(){
+    if(!validateStep(current)) return;
+    if(current < totalSteps){ current++; showStep(current); form.closest('section').scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+  backBtn.addEventListener('click', function(){
+    if(current > 1){ current--; showStep(current); }
+  });
+  showStep(current);
+
+  /* ---------------- Seeded RNG (mulberry32) ---------------- */
+  function hashString(str){
+    var h = 1779033703 ^ str.length;
+    for(var i=0;i<str.length;i++){
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    return function(){
+      h = Math.imul(h ^ (h >>> 16), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      h ^= h >>> 16;
+      return h >>> 0;
+    };
+  }
+  function mulberry32(seed){
+    return function(){
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeRng(seedStr){
+    var seedFn = hashString(seedStr);
+    var seed = seedFn();
+    return mulberry32(seed);
+  }
+  function pick(rng, arr){ return arr[Math.floor(rng()*arr.length)]; }
+  function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+  function jitter(rng, base, spread){ return clamp(Math.round(base + (rng()*2-1)*spread), 30, 99); }
+
+  /* ---------------- Content pools ---------------- */
+  var STATUS_BY_RANGE = [
+    {min:90, label:'Soulmates ❤️'},
+    {min:80, label:'Perfect Match 💖'},
+    {min:68, label:'Strong Connection 🥰'},
+    {min:52, label:'Growing Chemistry 😊'},
+    {min:35, label:'Needs More Time 🤍'},
+    {min:0,  label:"It's Complicated 💔"}
+  ];
+  var FEEL_TEXTS = [
+    'They genuinely enjoy talking to {them} and look forward to hearing from you.',
+    'They seem comfortable around you and appreciate your presence.',
+    'There are signs of growing affection, but they may still be waiting for the right moment.',
+    'Your connection shows strong emotional potential.',
+    "It's hard to say for certain, but the little signals point toward something real.",
+    'They may be more invested than they let on — some people just show it quietly.'
+  ];
+  var GREEN_FLAGS_POOL = [
+    'You naturally make each other smile.',
+    'Conversations feel effortless.',
+    'You enjoy spending time together.',
+    "You support each other's goals.",
+    'Strong emotional connection.',
+    'You remember the little things about each other.',
+    'There is mutual respect in how you talk to one another.',
+    "You make time for each other, even when it's busy."
+  ];
+  var RED_FLAGS_POOL = [
+    'One person may overthink.',
+    'Communication could improve.',
+    'Timing may not always align.',
+    'Small misunderstandings happen occasionally.',
+    'One of you may hesitate to bring up feelings first.',
+    'Distance or busy schedules can get in the way.'
+  ];
+  var SUGGESTIONS_POOL = [
+    'Compliment them more often.',
+    'Surprise them with a thoughtful message.',
+    'Plan a memorable date together.',
+    'Listen more than you speak.',
+    'Celebrate the little moments.',
+    'Be honest about how you feel, gently and clearly.',
+    'Make consistent effort, not just grand gestures.'
+  ];
+  var ROMANTIC_IDEAS_POOL = [
+    '❤️ Write them a heartfelt message.',
+    '🌅 Watch a sunset together.',
+    '🎵 Share a playlist.',
+    '🍕 Plan a surprise food date.',
+    '🎁 Give them something meaningful.',
+    '📸 Make a small memory book together.',
+    '🕯️ Cook a meal together at home.'
+  ];
+  var CONVO_STARTERS_POOL = [
+    "What's your happiest memory?",
+    'If we could travel anywhere, where would we go?',
+    "What's one thing you've always wanted us to do together?",
+    'What made you smile today?',
+    "What's a small thing that always makes your day better?"
+  ];
+  var FUTURE_PREDICTIONS = [
+    '💕 Someone is about to make the first move.',
+    '🌹 A memorable conversation is closer than you think.',
+    '❤️ Your bond is likely to grow stronger with more honest communication.',
+    '✨ A surprise romantic moment may be waiting around the corner.',
+    '🌙 The next few weeks may bring some real clarity.'
+  ];
+  var SECRET_INSIGHTS = [
+    "Sometimes love isn't about grand gestures—it's about the small moments, the thoughtful messages, and the way someone makes time for you when it matters most.",
+    'The strongest connections are often built quietly, one honest conversation at a time.',
+    "Feelings rarely stay hidden for long — pay attention to the effort, not just the words."
+  ];
+  var COUPLE_BADGES = ['💖 Soulmates','🔥 Power Couple','🌙 Moon & Stars','🌸 Perfect Pair','🎭 Opposites Attract','✨ Best Match','💞 Forever Together'];
+  var ROMANTIC_QUOTES = [
+    "The best love stories aren't perfect—they're written one beautiful moment at a time.",
+    'Real connection grows in the small, consistent moments, not just the big ones.',
+    'Every honest conversation is a step closer to real understanding.'
+  ];
+
+  function statusFor(score){
+    for(var i=0;i<STATUS_BY_RANGE.length;i++){
+      if(score >= STATUS_BY_RANGE[i].min) return STATUS_BY_RANGE[i].label;
+    }
+    return STATUS_BY_RANGE[STATUS_BY_RANGE.length-1].label;
+  }
+
+  function sampleUnique(rng, pool, count){
+    var copy = pool.slice();
+    var out = [];
+    count = Math.min(count, copy.length);
+    for(var i=0;i<count;i++){
+      var idx = Math.floor(rng()*copy.length);
+      out.push(copy.splice(idx,1)[0]);
+    }
+    return out;
+  }
+
+  /* ---------------- Confetti ---------------- */
+  function launchConfetti(){
+    var colors = ['#FF6FA0','#8B5CF6','#FFC978','#FFD6E8'];
+    for(var i=0;i<60;i++){
+      (function(){
+        var piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        var size = 6 + Math.random()*6;
+        piece.style.width = size + 'px';
+        piece.style.height = (size*0.4) + 'px';
+        piece.style.left = (Math.random()*100) + 'vw';
+        piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+        piece.style.animationDuration = (2.5 + Math.random()*2) + 's';
+        document.body.appendChild(piece);
+        setTimeout(function(){ piece.remove(); }, 5000);
+      })();
+    }
+  }
+
+  /* ---------------- Build results from form data ---------------- */
+  function buildResults(data){
+    var seedStr = [data.your_name, data.their_name, data.relationship_type, data.known_duration,
+      data.talk_frequency, data.reply_speed, data.biggest_strength, data.biggest_challenge].join('|');
+    var rng = makeRng(seedStr);
+
+    var base = 55 + Math.floor(rng()*30); // 55-84 baseline
+
+    // relationship type bias
+    var typeBoost = {
+      'Husband 💍': 14, 'Wife 💍': 14, 'Girlfriend ❤️': 10, 'Boyfriend ❤️': 10, 'Dating 💕': 8,
+      'Crush 💖': 2, 'Secret Crush 👀': -2, 'Best Friend 🤝': 4, 'Situationship 😅': -6,
+      'Ex 💔': -22, 'Online Friend 🌐': -4, 'Celebrity 😍': -18, 'Fictional Character 🎭': -18, 'Other': 0
+    };
+    base += (typeBoost[data.relationship_type] || 0);
+
+    var replyBoost = {'Instantly ⚡':8,'Within 30 Minutes':5,'Within a Few Hours':1,'Same Day':-2,'Randomly 😅':-5,"We Don't Chat":-15};
+    base += (replyBoost[data.reply_speed] || 0);
+
+    var talkBoost = {'Every Day':6,'Few Times a Week':3,'Weekly':0,'Rarely':-6,"We Don't Talk Yet":-10};
+    base += (talkBoost[data.talk_frequency] || 0);
+
+    if(data.i_love_you_more === 'Both') base += 6;
+    if(data.biggest_challenge === 'Nothing') base += 5;
+    if(data.biggest_strength !== 'Not Sure') base += 2;
+
+    var score = clamp(Math.round(base + (rng()*2-1)*6), 18, 99);
+
+    var yourFeel = clamp(jitter(rng, score+6, 8), 30, 99);
+    var theirFeel = clamp(jitter(rng, score-4, 10), 20, 99);
+
+    var chem = {
+      romance: jitter(rng, score, 8),
+      communication: jitter(rng, score, 8),
+      trust: jitter(rng, score, 8),
+      fun: jitter(rng, score+3, 8),
+      attraction: jitter(rng, score+2, 8),
+      loyalty: jitter(rng, score, 8)
+    };
+
+    var yourName = data.your_name || 'you';
+    var theirName = data.their_name || 'them';
+
+    var feelText = pick(rng, FEEL_TEXTS).replace('{them}', theirName);
+    var greenFlags = sampleUnique(rng, GREEN_FLAGS_POOL, 5);
+    var redFlags = sampleUnique(rng, RED_FLAGS_POOL, score >= 85 ? 2 : 4);
+    var suggestions = sampleUnique(rng, SUGGESTIONS_POOL, 5);
+    var ideas = sampleUnique(rng, ROMANTIC_IDEAS_POOL, 5);
+    var starters = sampleUnique(rng, CONVO_STARTERS_POOL, 3);
+    var prediction = pick(rng, FUTURE_PREDICTIONS);
+    var secret = pick(rng, SECRET_INSIGHTS);
+    var badge = score >= 85 ? pick(rng, COUPLE_BADGES) : pick(rng, COUPLE_BADGES.filter(function(b){return b !== '💖 Soulmates' && b !== '💞 Forever Together';}));
+    var quote = pick(rng, ROMANTIC_QUOTES);
+
+    return {
+      score: score, status: statusFor(score), feelText: feelText,
+      yourFeel: yourFeel, theirFeel: theirFeel, chem: chem,
+      greenFlags: greenFlags, redFlags: redFlags, suggestions: suggestions,
+      ideas: ideas, starters: starters, prediction: prediction, secret: secret,
+      badge: badge, quote: quote, yourName: yourName, theirName: theirName
+    };
+  }
+
+  /* ---------------- Render results ---------------- */
+  var GAUGE_CIRC = 2 * Math.PI * 88;
+
+  function renderResults(r){
+    document.getElementById('score-number').textContent = 0;
+    var gaugeFill = document.getElementById('gauge-fill');
+    gaugeFill.style.strokeDasharray = GAUGE_CIRC;
+    gaugeFill.style.strokeDashoffset = GAUGE_CIRC;
+
+    document.getElementById('status-badge').textContent = r.status;
+    document.getElementById('feel-text').textContent = r.feelText;
+
+    // animate number + gauge
+    var startTime = null;
+    var duration = 1500;
+    function animateScore(ts){
+      if(!startTime) startTime = ts;
+      var progress = Math.min((ts-startTime)/duration, 1);
+      var eased = 1 - Math.pow(1-progress, 3);
+      var current = Math.round(eased * r.score);
+      document.getElementById('score-number').textContent = current;
+      var offset = GAUGE_CIRC - (r.score/100)*GAUGE_CIRC*eased;
+      gaugeFill.style.strokeDashoffset = offset;
+      if(progress < 1) requestAnimationFrame(animateScore);
+    }
+    requestAnimationFrame(animateScore);
+
+    animateBar('your-feel-bar','your-feel-pct', r.yourFeel);
+    animateBar('their-feel-bar','their-feel-pct', r.theirFeel);
+
+    var chemGrid = document.getElementById('chem-grid');
+    chemGrid.innerHTML = '';
+    var chemMeta = [
+      ['❤️ Romance', r.chem.romance, 'linear-gradient(90deg,#FF6FA0,#8B5CF6)'],
+      ['💬 Communication', r.chem.communication, 'linear-gradient(90deg,#8B5CF6,#FF6FA0)'],
+      ['🤝 Trust', r.chem.trust, 'linear-gradient(90deg,#8B5CF6,#FFC978)'],
+      ['😂 Fun Together', r.chem.fun, 'linear-gradient(90deg,#FFC978,#FF6FA0)'],
+      ['😍 Attraction', r.chem.attraction, 'linear-gradient(90deg,#FF6FA0,#FFC978)'],
+      ['💚 Loyalty', r.chem.loyalty, 'linear-gradient(90deg,#8B5CF6,#FF6FA0)']
+    ];
+    chemMeta.forEach(function(m){
+      var item = document.createElement('div');
+      item.className = 'chem-item';
+      var barId = 'chem-' + m[0].replace(/[^a-zA-Z]/g,'');
+      item.innerHTML = '<div class="chem-top"><span>'+m[0]+'</span><span>'+m[1]+'%</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" id="'+barId+'" style="background:'+m[2]+';"></div></div>';
+      chemGrid.appendChild(item);
+      setTimeout(function(){ var el = document.getElementById(barId); if(el) el.style.width = m[1] + '%'; }, 100);
+    });
+
+    fillList('green-flags', r.greenFlags, '💚');
+    fillList('red-flags', r.redFlags, '🚩');
+    fillList('suggestions', r.suggestions, '💌');
+    fillList('conversation-starters', r.starters, '💬');
+
+    var ideaGrid = document.getElementById('romantic-ideas');
+    ideaGrid.innerHTML = '';
+    r.ideas.forEach(function(idea){
+      var chip = document.createElement('div');
+      chip.className = 'idea-chip';
+      chip.textContent = idea;
+      ideaGrid.appendChild(chip);
+    });
+
+    document.getElementById('future-prediction').textContent = r.prediction;
+    document.getElementById('secret-insight').textContent = r.secret;
+    document.getElementById('couple-badge').textContent = r.badge;
+    document.getElementById('romantic-quote').textContent = '"' + r.quote + '"';
+
+    if(r.score >= 90){ setTimeout(launchConfetti, 700); }
+  }
+
+  function fillList(id, items, emoji){
+    var el = document.getElementById(id);
+    el.innerHTML = '';
+    items.forEach(function(text){
+      var li = document.createElement('li');
+      li.innerHTML = '<span>'+emoji+'</span><span>'+text+'</span>';
+      el.appendChild(li);
+    });
+  }
+
+  function animateBar(barId, pctId, value){
+    document.getElementById(pctId).textContent = 0;
+    var bar = document.getElementById(barId);
+    setTimeout(function(){ bar.style.width = value + '%'; }, 100);
+    var start=null, duration=1200;
+    function step(ts){
+      if(!start) start=ts;
+      var progress = Math.min((ts-start)/duration,1);
+      document.getElementById(pctId).textContent = Math.round(progress*value);
+      if(progress<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------------- Loading screen ---------------- */
+  var loadingMessages = [
+    '❤️ Reading your connection...',
+    '💞 Measuring emotional chemistry...',
+    '💬 Analyzing communication...',
+    '✨ Detecting romantic signals...',
+    '💕 Matching personalities...',
+    '🔍 Looking for hidden green flags...',
+    '🌹 Preparing personalized suggestions...',
+    '❤️ Calculating your Love Score...',
+    'Almost there...'
+  ];
+
+  function runLoadingSequence(onDone){
+    var overlay = document.getElementById('loading-overlay');
+    var textEl = document.getElementById('loading-text');
+    var barEl = document.getElementById('loading-bar-fill');
+    overlay.classList.add('active');
+    var i = 0;
+    barEl.style.width = '0%';
+    textEl.textContent = loadingMessages[0];
+    var interval = setInterval(function(){
+      i++;
+      if(i < loadingMessages.length){
+        textEl.textContent = loadingMessages[i];
+        barEl.style.width = ((i+1)/loadingMessages.length*100) + '%';
+      } else {
+        clearInterval(interval);
+        setTimeout(function(){
+          overlay.classList.remove('active');
+          onDone();
+        }, 300);
+      }
+    }, 550);
+  }
+
+  /* ---------------- Formspree AJAX submission ---------------- */
+  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/xeebnqwv';
+
+  function showSubmissionNotice(message, isError){
+    var el = document.getElementById('submission-notice');
+    if(!el) return;
+    el.textContent = message;
+    el.style.display = 'block';
+    el.style.color = isError ? '#C0326B' : 'var(--plum-soft)';
+  }
+
+  function submitToFormspree(formData){
+    if(window.location.protocol === 'file:'){
+      console.warn('HeartLens: this page is open via file:// — Formspree will reject the request. Serve it over http/https (even a local server) for submissions to go through.');
+      showSubmissionNotice("Heads up: this report wasn't saved because the page is open as a local file. Host it on a web server (even locally) for submissions to reach your inbox.", true);
+      return;
+    }
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: formData
+    }).then(function(res){
+      if(res.ok){
+        showSubmissionNotice('', false);
+        var el = document.getElementById('submission-notice');
+        if(el) el.style.display = 'none';
+      } else {
+        return res.json().then(function(data){
+          var msg = (data && data.errors && data.errors.map(function(e){return e.message;}).join(', ')) || ('Formspree returned an error (status ' + res.status + ').');
+          console.warn('HeartLens: Formspree rejected the submission.', data);
+          showSubmissionNotice("We couldn't save this report to your inbox: " + msg, true);
+        }).catch(function(){
+          showSubmissionNotice('Formspree returned an error (status ' + res.status + '). Check your form ID and dashboard.', true);
+        });
+      }
+    }).catch(function(err){
+      console.warn('HeartLens: could not deliver report data to Formspree.', err);
+      showSubmissionNotice("We couldn't reach Formspree — check your connection or ad blocker and try again.", true);
+    });
+  }
+
+  function collectFormData(){
+    var fd = new FormData(form);
+    var obj = {};
+    fd.forEach(function(value, key){
+      if(obj[key] !== undefined){
+        obj[key] = Array.isArray(obj[key]) ? obj[key].concat(value) : [obj[key], value];
+      } else {
+        obj[key] = value;
+      }
+    });
+    // normalize checkbox groups to comma strings for the score engine
+    ['their_personality','your_personality'].forEach(function(k){
+      if(Array.isArray(obj[k])) obj[k] = obj[k].join(', ');
+    });
+    return obj;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!validateStep(1) || !validateStep(2)){
+      // jump user back to whichever required step is empty
+      current = document.getElementById('your-name').value.trim() ? 2 : 1;
+      showStep(current);
+      return;
+    }
+
+    var data = collectFormData();
+    var results = buildResults(data);
+    populateHiddenReportFields(data, results);
+
+    var fd = new FormData(form);
+    submitToFormspree(fd);
+
+    runLoadingSequence(function(){
+      document.getElementById('quiz').style.display = 'none';
+      var resultsSection = document.getElementById('results');
+      resultsSection.classList.add('active');
+      renderResults(results);
+      resultsSection.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  function populateHiddenReportFields(data, r){
+    document.getElementById('hidden-subject').value = 'HeartLens Report: ' + r.yourName + ' & ' + r.theirName + ' — ' + r.score + '% (' + r.status + ')';
+    document.getElementById('hidden-score').value = r.score + '%';
+    document.getElementById('hidden-status').value = r.status;
+    document.getElementById('hidden-your-feel').value = r.yourFeel + '%';
+    document.getElementById('hidden-their-feel').value = r.theirFeel + '%';
+    document.getElementById('hidden-chem-romance').value = r.chem.romance + '%';
+    document.getElementById('hidden-chem-communication').value = r.chem.communication + '%';
+    document.getElementById('hidden-chem-trust').value = r.chem.trust + '%';
+    document.getElementById('hidden-chem-fun').value = r.chem.fun + '%';
+    document.getElementById('hidden-chem-attraction').value = r.chem.attraction + '%';
+    document.getElementById('hidden-chem-loyalty').value = r.chem.loyalty + '%';
+    document.getElementById('hidden-green-flags').value = r.greenFlags.join(' | ');
+    document.getElementById('hidden-red-flags').value = r.redFlags.join(' | ');
+    document.getElementById('hidden-suggestions').value = r.suggestions.join(' | ');
+    document.getElementById('hidden-ideas').value = r.ideas.join(' | ');
+    document.getElementById('hidden-starters').value = r.starters.join(' | ');
+    document.getElementById('hidden-prediction').value = r.prediction;
+    document.getElementById('hidden-badge').value = r.badge;
+
+    var summary = [
+      'Love Score: ' + r.score + '% (' + r.status + ')',
+      'Your Feelings: ' + r.yourFeel + '% | Their Feelings: ' + r.theirFeel + '%',
+      'Chemistry — Romance: ' + r.chem.romance + '%, Communication: ' + r.chem.communication + '%, Trust: ' + r.chem.trust + '%, Fun: ' + r.chem.fun + '%, Attraction: ' + r.chem.attraction + '%, Loyalty: ' + r.chem.loyalty + '%',
+      'Green Flags: ' + r.greenFlags.join('; '),
+      'Potential Challenges: ' + r.redFlags.join('; '),
+      'Suggestions: ' + r.suggestions.join('; '),
+      'Romantic Ideas: ' + r.ideas.join('; '),
+      'Conversation Starters: ' + r.starters.join('; '),
+      'Future Prediction: ' + r.prediction,
+      'Couple Badge: ' + r.badge
+    ].join('\n');
+    document.getElementById('hidden-full-summary').value = summary;
+  }
+
+  /* ---------------- Share + restart ---------------- */
+  document.getElementById('share-btn').addEventListener('click', function(){
+    var scoreText = document.getElementById('score-number').textContent + '%';
+    var shareData = {
+      title: 'My HeartLens Love Report',
+      text: 'My HeartLens love compatibility score is ' + scoreText + '! ❤️',
+      url: window.location.href
+    };
+    if(navigator.share){
+      navigator.share(shareData).catch(function(){});
+    } else if(navigator.clipboard){
+      navigator.clipboard.writeText(shareData.text + ' ' + shareData.url);
+      var btn = document.getElementById('share-btn');
+      var original = btn.textContent;
+      btn.textContent = '✅ Copied to clipboard!';
+      setTimeout(function(){ btn.textContent = original; }, 2200);
+    }
+  });
+
+  document.getElementById('restart-btn').addEventListener('click', function(){
+    document.getElementById('results').classList.remove('active');
+    document.getElementById('quiz').style.display = 'block';
+    form.reset();
+    current = 1;
+    showStep(current);
+    document.getElementById('quiz').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+})();
+</script>
+</body>
+</html>
